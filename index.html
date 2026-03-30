@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task Manager</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    .msg {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Add Task</h2>
+
+  <input type="text" id="task" placeholder="Enter Task">
+  <input type="date" id="date">
+
+  <button onclick="submitData()">Submit</button>
+
+  <div class="msg" id="msg"></div>
+</div>
+
+<script>
+  const scriptURL = "https://script.google.com/macros/s/AKfycbwhPmyJFiIYIFcENVzpf5gc1GD-phWYXN1_8YfxR-Dlao2rJJ0S-Rb70ngLolg_6o0/exec"//"PASTE_YOUR_WEB_APP_URL_HERE";
+
+  function submitData() {
+    let task = document.getElementById("task").value;
+    let date = document.getElementById("date").value;
+
+    if (!task || !date) {
+      document.getElementById("msg").innerHTML = "Please fill all fields";
+      return;
+    }
+
+    fetch(scriptURL, {
+      method: "POST",
+      body: JSON.stringify({
+        task: task,
+        date: date
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "success") {
+        document.getElementById("msg").innerHTML = "✅ Data Saved!";
+        document.getElementById("task").value = "";
+        document.getElementById("date").value = "";
+      } else {
+        document.getElementById("msg").innerHTML = "❌ Error!";
+      }
+    })
+    .catch(err => {
+      document.getElementById("msg").innerHTML = "❌ Failed!";
+      console.error(err);
+    });
+  }
+</script>
+
+</body>
+</html>
